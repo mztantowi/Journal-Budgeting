@@ -105,6 +105,76 @@
       --blob-3: rgba(251, 113, 133, 0.15);
       --accent-shadow: rgba(190, 18, 60, 0.35);
     }
+    [data-theme-color="neon"] {
+      --accent-50: #f2ffe6;
+      --accent-100: #d9ffb3;
+      --accent-400: #5dff6a;
+      --accent-500: #2be63e;
+      --accent-600: #16c62b;
+      --accent-700: #0fa322;
+      --accent-800: #0c7a1b;
+      --accent-900: #095914;
+      --blob-1: rgba(57, 255, 20, 0.26);
+      --blob-2: rgba(163, 255, 0, 0.18);
+      --blob-3: rgba(16, 185, 129, 0.16);
+      --accent-shadow: rgba(43, 230, 62, 0.42);
+    }
+    [data-theme-color="cyan"] {
+      --accent-50: #ecfeff;
+      --accent-100: #cffafe;
+      --accent-400: #22d3ee;
+      --accent-500: #06b6d4;
+      --accent-600: #0891b2;
+      --accent-700: #0e7490;
+      --accent-800: #155e75;
+      --accent-900: #164e63;
+      --blob-1: rgba(6, 182, 212, 0.24);
+      --blob-2: rgba(56, 189, 248, 0.20);
+      --blob-3: rgba(20, 184, 166, 0.16);
+      --accent-shadow: rgba(14, 116, 144, 0.35);
+    }
+    [data-theme-color="violet"] {
+      --accent-50: #f5f3ff;
+      --accent-100: #ede9fe;
+      --accent-400: #a78bfa;
+      --accent-500: #8b5cf6;
+      --accent-600: #7c3aed;
+      --accent-700: #6d28d9;
+      --accent-800: #5b21b6;
+      --accent-900: #4c1d95;
+      --blob-1: rgba(139, 92, 246, 0.24);
+      --blob-2: rgba(192, 132, 252, 0.20);
+      --blob-3: rgba(99, 102, 241, 0.16);
+      --accent-shadow: rgba(109, 40, 217, 0.35);
+    }
+    [data-theme-color="crimson"] {
+      --accent-50: #fef2f2;
+      --accent-100: #fee2e2;
+      --accent-400: #f87171;
+      --accent-500: #ef4444;
+      --accent-600: #dc2626;
+      --accent-700: #b91c1c;
+      --accent-800: #991b1b;
+      --accent-900: #7f1d1d;
+      --blob-1: rgba(239, 68, 68, 0.22);
+      --blob-2: rgba(249, 115, 22, 0.16);
+      --blob-3: rgba(244, 63, 94, 0.15);
+      --accent-shadow: rgba(185, 28, 28, 0.35);
+    }
+    [data-theme-color="slate"] {
+      --accent-50: #f8fafc;
+      --accent-100: #e2e8f0;
+      --accent-400: #94a3b8;
+      --accent-500: #64748b;
+      --accent-600: #475569;
+      --accent-700: #334155;
+      --accent-800: #1e293b;
+      --accent-900: #0f172a;
+      --blob-1: rgba(100, 116, 139, 0.22);
+      --blob-2: rgba(71, 85, 105, 0.18);
+      --blob-3: rgba(51, 65, 85, 0.15);
+      --accent-shadow: rgba(51, 65, 85, 0.35);
+    }
 
     * { -webkit-tap-highlight-color: transparent; }
     body {
@@ -415,165 +485,255 @@
 
       <!-- TAB: PENGATURAN -->
       <section id="tab-pengaturan" class="tab-panel hidden animate-fade space-y-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold tracking-tight">Pengaturan & Personalisasi</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Ubah warna tema perangkat ini, konfigurasi sinkronisasi, dan panduan Android.</p>
-        </div>
-
-        <!-- Atur Budget & Kategori -->
-        <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold flex items-center gap-2">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i> Atur Budget &amp; Kategori
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Kelola kategori pemasukan/pengeluaran (termasuk Jasa &amp; Sosial) serta target budget bulanan.</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="openBudgetBtn"
-                class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Atur Budget &amp; Kategori Keluar
-              </button>
-              <button type="button" id="openIncomeCatBtn"
-                class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 text-xs font-semibold flex items-center gap-1.5 transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Kategori Pemasukan
-              </button>
-            </div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight">Pengaturan & Personalisasi</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Kelola tampilan tema, koneksi cloud &amp; AI, serta kustomisasi budget dan transaksi otomatis.</p>
+          </div>
+          <div class="inline-flex glass p-1 rounded-xl self-start overflow-x-auto no-scrollbar max-w-full" id="settingsSubTabBar" role="tablist" aria-label="Submenu Pengaturan">
+            <button type="button" data-settab="tampilan" class="settab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition">Tampilan</button>
+            <button type="button" data-settab="sinkronisasi" class="settab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition">Sinkronisasi &amp; AI</button>
+            <button type="button" data-settab="kustomisasi" class="settab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition">Kustomisasi</button>
           </div>
         </div>
 
-        <!-- Theme Color Personalization Card -->
-        <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold flex items-center gap-2">
-                <i data-lucide="palette" class="w-4 h-4 text-brand-600"></i> Warna Tema UI
-              </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan otomatis khusus di perangkat ini.</p>
-            </div>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300" id="activeThemeName">Emerald Teal</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="themeColorGrid">
-            <button type="button" data-color="teal" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
-              <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"></span>
-              <span class="text-xs font-semibold">Teal</span>
-            </button>
-            <button type="button" data-color="blue" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
-              <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"></span>
-              <span class="text-xs font-semibold">Ocean Blue</span>
-            </button>
-            <button type="button" data-color="indigo" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
-              <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#6366f1,#4338ca)"></span>
-              <span class="text-xs font-semibold">Indigo</span>
-            </button>
-            <button type="button" data-color="amber" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
-              <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#f59e0b,#b45309)"></span>
-              <span class="text-xs font-semibold">Amber</span>
-            </button>
-            <button type="button" data-color="rose" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
-              <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#f43f5e,#be123c)"></span>
-              <span class="text-xs font-semibold">Rose</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- SUBMENU 1: TAMPILAN -->
+        <div id="settab-tampilan" class="settab-panel space-y-4 animate-fade">
           <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
-            <h3 class="text-sm font-bold flex items-center gap-2">
-              <i data-lucide="cloud" class="w-4 h-4 text-brand-600"></i> Koneksi Google Sheets & Gemini AI
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Pada mode pratinjau ini data disimpan lokal di browser dan tidak terhubung langsung ke server pribadimu. Setelah di-deploy, masukkan URL <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">/exec</code> Apps Script agar sinkronisasi multi-perangkat dan pembacaan foto/struk AI (Gemini Vision) berjalan akurat.
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="palette" class="w-4 h-4 text-brand-600"></i> Warna Tema UI
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Pilih warna aksen aplikasi. Tersimpan otomatis khusus di perangkat ini.</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300" id="activeThemeName">Emerald Teal</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="themeColorGrid">
+              <button type="button" data-color="teal" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"></span>
+                <span class="text-xs font-semibold">Teal</span>
+              </button>
+              <button type="button" data-color="neon" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#39ff14,#16c62b); box-shadow:0 0 8px rgba(57,255,20,0.6)"></span>
+                <span class="text-xs font-semibold">Hijau Neon</span>
+              </button>
+              <button type="button" data-color="blue" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"></span>
+                <span class="text-xs font-semibold">Ocean Blue</span>
+              </button>
+              <button type="button" data-color="indigo" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#6366f1,#4338ca)"></span>
+                <span class="text-xs font-semibold">Indigo</span>
+              </button>
+              <button type="button" data-color="cyan" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#22d3ee,#0e7490)"></span>
+                <span class="text-xs font-semibold">Cyan</span>
+              </button>
+              <button type="button" data-color="violet" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#a78bfa,#6d28d9)"></span>
+                <span class="text-xs font-semibold">Violet</span>
+              </button>
+              <button type="button" data-color="amber" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#f59e0b,#b45309)"></span>
+                <span class="text-xs font-semibold">Amber</span>
+              </button>
+              <button type="button" data-color="rose" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#f43f5e,#be123c)"></span>
+                <span class="text-xs font-semibold">Rose</span>
+              </button>
+              <button type="button" data-color="crimson" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#ef4444,#b91c1c)"></span>
+                <span class="text-xs font-semibold">Crimson</span>
+              </button>
+              <button type="button" data-color="slate" class="color-swatch p-3 rounded-2xl glass-input flex items-center gap-2.5 text-left transition hover:scale-[1.02]">
+                <span class="w-6 h-6 rounded-full shrink-0 shadow-inner" style="background:linear-gradient(135deg,#94a3b8,#334155)"></span>
+                <span class="text-xs font-semibold">Slate Mono</span>
+              </button>
+            </div>
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tombol <strong>+</strong> mengambang bisa digeser &amp; dipindah ke mana saja di layar.</p>
+              <button type="button" id="resetFabPosBtn" class="px-3 py-1.5 rounded-xl glass-input text-[11px] font-semibold hover:bg-white/90 dark:hover:bg-slate-800 transition">
+                Reset Posisi Tombol +
+              </button>
+            </div>
+          </div>
+
+          <!-- Widget Ringkas Android -->
+          <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="layout-grid" class="w-4 h-4 text-brand-600"></i> Widget Ringkas Android (Essentials)
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tampilan ringkas untuk Saldo Likuid, Pemasukan/Pengeluaran, Sisa Budget, 3 transaksi terakhir, dan tombol cepat catat.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="openWidgetModeBtn" class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Buka Mode Widget
+                </button>
+                <button type="button" id="copyWidgetUrlBtn" class="px-3 py-2 rounded-xl glass-input text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Link Widget
+                </button>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Tip Android: Tahan lama ikon aplikasi di layar utama untuk pintasan cepat <strong>Catat Transaksi</strong> &amp; <strong>Widget Ringkas</strong>. Untuk widget layar penuh native, kamu juga bisa menempelkan Link Widget di pintasan Chrome / Edge Panel / KWGT.
             </p>
-            <div>
-              <label class="block text-xs font-semibold mb-1">URL Web App Apps Script</label>
-              <input type="url" id="settingApiUrl" placeholder="https://script.google.com/macros/s/.../exec"
-                class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <div id="widgetPreviewWrap" class="pt-1"></div>
+          </div>
+        </div>
+
+        <!-- SUBMENU 2: SINKRONISASI & AI -->
+        <div id="settab-sinkronisasi" class="settab-panel hidden space-y-4 animate-fade">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
+              <h3 class="text-sm font-bold flex items-center gap-2">
+                <i data-lucide="cloud" class="w-4 h-4 text-brand-600"></i> Koneksi Google Sheets & Gemini AI
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Pada mode pratinjau ini data disimpan lokal di browser dan tidak terhubung langsung ke server pribadimu. Setelah di-deploy, masukkan URL <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">/exec</code> Apps Script agar sinkronisasi multi-perangkat dan pembacaan foto/struk AI (Gemini Vision) berjalan akurat.
+              </p>
+              <div>
+                <label class="block text-xs font-semibold mb-1">URL Web App Apps Script</label>
+                <input type="url" id="settingApiUrl" placeholder="https://script.google.com/macros/s/.../exec"
+                  class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">API Token Apps Script</label>
+                <input type="password" id="settingApiToken" placeholder="Token sesuai Script Properties"
+                  class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+              </div>
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-2">
+                <label class="block text-xs font-semibold">Gemini API Key (Langsung Baca Foto / Scan / PDF)</label>
+                <input type="password" id="settingGeminiKey" placeholder="AIzaSy... (gratis dari Google AI Studio)"
+                  class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Tersimpan hanya di perangkat ini. Bisa juga dibiarkan kosong jika nanti memakai proxy Apps Script.</p>
+                <label class="block text-xs font-semibold pt-1">Pilih Generasi Model Gemini</label>
+                <select id="settingGeminiModel"
+                  class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <optgroup label="Gemini 4 (Terbaru)">
+                    <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Cerdas, Free &amp; Paid)</option>
+                    <option value="gemini-4-neon">Gemini 4 Neon (Flagship Paling Akurat, Paid)</option>
+                    <option value="gemini-4-carbon">Gemini 4 Carbon (Reasoning Kompleks, Paid)</option>
+                    <option value="gemini-helium">Gemini Helium (General-Purpose)</option>
+                  </optgroup>
+                  <optgroup label="Gemini 3 (Cepat &amp; Hemat untuk Struk/PDF)">
+                    <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (Rekomendasi • Tercepat)</option>
+                    <option value="gemini-3.8-flash">Gemini 3.8 Flash (Cepat &amp; Sangat Akurat)</option>
+                    <option value="gemini-3.6-flash">Gemini 3.6 Flash (Seimbang)</option>
+                    <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Ringan &amp; Hemat)</option>
+                  </optgroup>
+                  <optgroup label="Alias &amp; Generasi Sebelumnya">
+                    <option value="gemini-flash-latest">Gemini Flash Latest (Otomatis Terbaru)</option>
+                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (Legacy)</option>
+                  </optgroup>
+                </select>
+                <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                  <input type="checkbox" id="settingAutoSaveAi" class="rounded accent-teal-600">
+                  <span>Simpan otomatis hasil bacaan Gemini AI ke jurnal</span>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="saveSettingsBtn"
+                  class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold transition">
+                  Simpan Pengaturan
+                </button>
+                <button type="button" id="syncNowBtn"
+                  class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 hover:bg-brand-50/70 dark:hover:bg-brand-900/30 text-xs font-semibold transition">
+                  Sinkronkan Google Sheet
+                </button>
+                <button type="button" id="installPwaBtn"
+                  class="hidden px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold transition">
+                  Pasang Aplikasi
+                </button>
+                <button type="button" id="testGeminiBtn"
+                  class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 hover:bg-brand-50/70 dark:hover:bg-brand-900/30 text-xs font-semibold transition">
+                  Uji Koneksi AI
+                </button>
+                <button type="button" id="exportJsonBtn"
+                  class="px-3.5 py-2 rounded-xl glass-input hover:bg-white/90 dark:hover:bg-slate-800 text-xs font-semibold transition">
+                  Ekspor JSON
+                </button>
+                <button type="button" id="resetDemoBtn"
+                  class="px-3.5 py-2 rounded-xl border border-rose-300/70 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
+                  Reset Data
+                </button>
+              </div>
+              <p id="syncDetailStatus" class="text-[11px] text-slate-500 dark:text-slate-400 hidden"></p>
+              <div id="testGeminiResult" class="hidden p-2.5 rounded-xl text-[11px] font-medium"></div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">API Token Apps Script</label>
-              <input type="password" id="settingApiToken" placeholder="Token sesuai Script Properties"
-                class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+
+            <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
+              <h3 class="text-sm font-bold flex items-center gap-2">
+                <i data-lucide="smartphone" class="w-4 h-4 text-brand-600"></i> Cara Instal di Android (PWA)
+              </h3>
+              <ol class="list-decimal list-inside text-xs space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li>Buka tautan aplikasi (GitHub Pages / Cloudflare Pages) di <strong>Google Chrome</strong> Android.</li>
+                <li>Ketuk ikon titik tiga (<strong>&#8942;</strong>) di kanan atas.</li>
+                <li>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</li>
+                <li>Konfirmasi — ikon muncul di layar utama dan terbuka layar penuh seperti aplikasi Fintech native.</li>
+              </ol>
             </div>
-            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-2">
-              <label class="block text-xs font-semibold">Gemini API Key (Langsung Baca Foto / Scan / PDF)</label>
-              <input type="password" id="settingGeminiKey" placeholder="AIzaSy... (gratis dari Google AI Studio)"
-                class="w-full px-3 py-2 rounded-xl glass-input text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tersimpan hanya di perangkat ini. Bisa juga dibiarkan kosong jika nanti memakai proxy Apps Script.</p>
-              <label class="block text-xs font-semibold pt-1">Pilih Generasi Model Gemini</label>
-              <select id="settingGeminiModel"
-                class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <optgroup label="Gemini 4 (Terbaru)">
-                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Cerdas, Free &amp; Paid)</option>
-                  <option value="gemini-4-neon">Gemini 4 Neon (Flagship Paling Akurat, Paid)</option>
-                  <option value="gemini-4-carbon">Gemini 4 Carbon (Reasoning Kompleks, Paid)</option>
-                  <option value="gemini-helium">Gemini Helium (General-Purpose)</option>
-                </optgroup>
-                <optgroup label="Gemini 3 (Cepat &amp; Hemat untuk Struk/PDF)">
-                  <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite (Rekomendasi • Tercepat)</option>
-                  <option value="gemini-3.8-flash">Gemini 3.8 Flash (Cepat &amp; Sangat Akurat)</option>
-                  <option value="gemini-3.6-flash">Gemini 3.6 Flash (Seimbang)</option>
-                  <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (Ringan &amp; Hemat)</option>
-                </optgroup>
-                <optgroup label="Alias &amp; Generasi Sebelumnya">
-                  <option value="gemini-flash-latest">Gemini Flash Latest (Otomatis Terbaru)</option>
-                  <option value="gemini-2.5-flash">Gemini 2.5 Flash (Legacy)</option>
-                </optgroup>
-              </select>
-              <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
-                <input type="checkbox" id="settingAutoSaveAi" class="rounded accent-teal-600">
-                <span>Simpan otomatis hasil bacaan Gemini AI ke jurnal</span>
-              </label>
+          </div>
+        </div>
+
+        <!-- SUBMENU 3: KUSTOMISASI -->
+        <div id="settab-kustomisasi" class="settab-panel hidden space-y-4 animate-fade">
+          <!-- Atur Budget & Kategori -->
+          <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i> Atur Budget &amp; Kategori
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola kategori pemasukan/pengeluaran (termasuk Jasa &amp; Sosial) serta target budget bulanan.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="openBudgetBtn"
+                  class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Atur Budget &amp; Kategori Keluar
+                </button>
+                <button type="button" id="openIncomeCatBtn"
+                  class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Kategori Pemasukan
+                </button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="saveSettingsBtn"
-                class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold transition">
-                Simpan Pengaturan
-              </button>
-              <button type="button" id="syncNowBtn"
-                class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 hover:bg-brand-50/70 dark:hover:bg-brand-900/30 text-xs font-semibold transition">
-                Sinkronkan Google Sheet
-              </button>
-              <button type="button" id="installPwaBtn"
-                class="hidden px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold transition">
-                Pasang Aplikasi
-              </button>
-              <button type="button" id="testGeminiBtn"
-                class="px-3.5 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 hover:bg-brand-50/70 dark:hover:bg-brand-900/30 text-xs font-semibold transition">
-                Uji Koneksi AI
-              </button>
-              <button type="button" id="exportJsonBtn"
-                class="px-3.5 py-2 rounded-xl glass-input hover:bg-white/90 dark:hover:bg-slate-800 text-xs font-semibold transition">
-                Ekspor JSON
-              </button>
-              <button type="button" id="resetDemoBtn"
-                class="px-3.5 py-2 rounded-xl border border-rose-300/70 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
-                Reset Data
-              </button>
-            </div>
-            <p id="syncDetailStatus" class="text-[11px] text-slate-500 dark:text-slate-400 hidden"></p>
-            <div id="testGeminiResult" class="hidden p-2.5 rounded-xl text-[11px] font-medium"></div>
           </div>
 
-          <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
-            <h3 class="text-sm font-bold flex items-center gap-2">
-              <i data-lucide="smartphone" class="w-4 h-4 text-brand-600"></i> Cara Instal di Android (PWA)
-            </h3>
-            <ol class="list-decimal list-inside text-xs space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              <li>Buka tautan aplikasi (GitHub Pages / Cloudflare Pages) di <strong>Google Chrome</strong> Android.</li>
-              <li>Ketuk ikon titik tiga (<strong>&#8942;</strong>) di kanan atas.</li>
-              <li>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</li>
-              <li>Konfirmasi — ikon muncul di layar utama dan terbuka layar penuh seperti aplikasi Fintech native.</li>
-            </ol>
+          <!-- Transaksi Otomatis -->
+          <div class="glass rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-600"></i> Transaksi Otomatis
+                  <span id="autoTxCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">0 Aktif</span>
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Atur jadwal transaksi rutin (gaji, listrik, internet, cicilan, dll.) agar tercatat otomatis ke jurnal &amp; tersinkron saat jatuh tempo.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="runAutoTxNowBtn"
+                  class="px-3 py-2 rounded-xl glass-input border-brand-400 text-brand-700 dark:text-brand-300 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Jalankan Jatuh Tempo
+                </button>
+                <button type="button" id="openAutoTxModalBtn"
+                  class="px-3.5 py-2 rounded-xl btn-accent text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Otomatis
+                </button>
+              </div>
+            </div>
+            <div id="autoTxList" class="space-y-2.5"></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Floating Action Button -->
-    <button id="fabAddBtn" type="button" aria-label="Tambah Transaksi"
-      class="fixed right-4 bottom-24 md:bottom-6 z-30 w-14 h-14 rounded-2xl btn-accent active:scale-95 text-white flex items-center justify-center transition">
-      <i data-lucide="plus" class="w-7 h-7"></i>
+    <!-- Floating Action Button (Draggable) -->
+    <button id="fabAddBtn" type="button" aria-label="Tambah Transaksi (Bisa Digeser)" title="Ketuk untuk catat • Tahan &amp; geser untuk pindah"
+      style="touch-action:none;"
+      class="fixed right-4 bottom-24 md:bottom-6 z-40 w-14 h-14 rounded-2xl btn-accent text-white flex items-center justify-center select-none cursor-grab active:cursor-grabbing shadow-xl">
+      <i data-lucide="plus" class="w-7 h-7 pointer-events-none"></i>
     </button>
 
     <!-- Mobile Bottom Glass Navigation -->
@@ -596,6 +756,38 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <!-- MODE WIDGET RINGKAS ANDROID (?view=widget) -->
+  <div id="widgetView" class="hidden fixed inset-0 z-40 overflow-y-auto bg-slate-100/95 dark:bg-slate-950/95 backdrop-blur-xl p-4 flex items-start sm:items-center justify-center">
+    <div class="w-full max-w-sm space-y-3 py-2 animate-fade">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl btn-accent text-white flex items-center justify-center shrink-0">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold leading-tight">Widget Keuangan</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400" id="widgetPeriodLabel">Bulan ini</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="widgetPrivacyBtn" title="Sembunyikan / Tampilkan Nominal"
+            class="w-8 h-8 rounded-xl glass-input flex items-center justify-center">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="widgetSyncBtn" title="Sinkronkan Google Sheet"
+            class="w-8 h-8 rounded-xl glass-input flex items-center justify-center">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="exitWidgetModeBtn" title="Buka Aplikasi Penuh"
+            class="px-2.5 h-8 rounded-xl glass-input text-[11px] font-semibold flex items-center gap-1">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Penuh
+          </button>
+        </div>
+      </div>
+      <div id="widgetFullscreenContent"></div>
+    </div>
   </div>
 
   <!-- MODAL: INPUT TRANSAKSI (MANUAL / FOTO AI / VOICE AI) -->
@@ -808,6 +1000,97 @@
     </div>
   </div>
 
+  <!-- MODAL: TRANSAKSI OTOMATIS -->
+  <div id="autoTxModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-strong w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 glass-strong rounded-t-3xl px-5 pt-4 pb-3 border-b border-slate-200/60 dark:border-slate-800 flex items-center justify-between z-10">
+        <h3 class="text-base font-bold" id="autoTxModalTitle">Tambah Transaksi Otomatis</h3>
+        <button type="button" id="closeAutoTxModal" class="w-8 h-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="autoTxForm" class="p-5 space-y-3">
+        <input type="hidden" id="autoTxId">
+        <div>
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Keterangan / Nama Transaksi</label>
+          <input type="text" id="autoTxCatatan" required placeholder="Contoh: Tagihan Internet IndiHome" class="w-full px-3 py-2 rounded-xl glass-input text-xs">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Frekuensi</label>
+            <select id="autoTxFrekuensi" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold">
+              <option value="Bulanan">Bulanan</option>
+              <option value="Mingguan">Mingguan</option>
+              <option value="Harian">Harian</option>
+            </select>
+          </div>
+          <div id="autoTxJadwalWrap">
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300" id="autoTxJadwalLabel">Tanggal (1–31)</label>
+            <input type="number" id="autoTxTanggal" min="1" max="31" value="1" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold tabular-nums">
+            <select id="autoTxHari" class="hidden w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold">
+              <option value="1">Senin</option>
+              <option value="2">Selasa</option>
+              <option value="3">Rabu</option>
+              <option value="4">Kamis</option>
+              <option value="5">Jumat</option>
+              <option value="6">Sabtu</option>
+              <option value="7">Minggu</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Entitas</label>
+            <select id="autoTxEntitas" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold">
+              <option value="Suami">Suami</option>
+              <option value="Istri">Istri</option>
+              <option value="Bersama">Bersama</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Jenis Transaksi</label>
+            <select id="autoTxTipe" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold">
+              <option value="Pengeluaran">Pengeluaran</option>
+              <option value="Pemasukan">Pemasukan</option>
+              <option value="Transfer">Transfer</option>
+              <option value="Investasi_Beli">Investasi Beli</option>
+              <option value="Investasi_Jual">Investasi Jual</option>
+              <option value="Sinking_Setor">Sinking Setor</option>
+              <option value="Sinking_Tarik">Sinking Tarik</option>
+              <option value="Hutang_Terima">Hutang Terima</option>
+              <option value="Hutang_Bayar">Hutang Bayar</option>
+              <option value="Piutang_Beri">Piutang Beri</option>
+              <option value="Piutang_Terima">Piutang Terima</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Nominal (Rp)</label>
+          <input type="text" id="autoTxNominal" inputmode="decimal" required placeholder="Contoh: 350.000" class="w-full px-3 py-2 rounded-xl glass-input text-sm font-bold tabular-nums">
+        </div>
+        <div id="autoTxKategoriWrap">
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Kategori</label>
+          <select id="autoTxKategori" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold"></select>
+        </div>
+        <div id="autoTxAsalWrap">
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Rekening Asal</label>
+          <select id="autoTxRekAsal" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold"></select>
+        </div>
+        <div id="autoTxTujuanWrap" class="hidden">
+          <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-slate-300">Rekening Tujuan</label>
+          <select id="autoTxRekTujuan" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold"></select>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none pt-1">
+          <input type="checkbox" id="autoTxAktif" checked class="rounded accent-teal-600">
+          <span>Aktifkan jadwal otomatis ini</span>
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-accent text-white text-sm font-semibold transition active:scale-[0.99]">
+          Simpan Jadwal Otomatis
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: KONFIRMASI HAPUS -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-4 animate-fade">
@@ -831,10 +1114,15 @@
 
     const THEME_META = {
       teal: { label: 'Emerald Teal', hex: '#0f766e' },
+      neon: { label: 'Hijau Neon', hex: '#16c62b' },
       blue: { label: 'Ocean Blue', hex: '#1d4ed8' },
       indigo: { label: 'Royal Indigo', hex: '#4338ca' },
+      cyan: { label: 'Cyan Electric', hex: '#0e7490' },
+      violet: { label: 'Violet Pulse', hex: '#6d28d9' },
       amber: { label: 'Sunset Amber', hex: '#b45309' },
-      rose: { label: 'Rose Fintech', hex: '#be123c' }
+      rose: { label: 'Rose Fintech', hex: '#be123c' },
+      crimson: { label: 'Crimson Red', hex: '#b91c1c' },
+      slate: { label: 'Slate Mono', hex: '#334155' }
     };
 
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -1013,6 +1301,7 @@
       data: loadState(),
       activeTab: 'dashboard',
       activeSubTab: 'investasi',
+      activeSettingsSubTab: 'tampilan',
       entityFilter: 'Semua',
       periodMode: 'bulan', // 'hari' | 'bulan' | 'tahun'
       dayFilter: '2026-12-23',
@@ -1058,6 +1347,7 @@
     const sourceBadge = (src) => {
       if (src === 'Foto' || src === 'Scan') return 'bg-violet-100/90 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300';
       if (src === 'Voice') return 'bg-amber-100/90 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+      if (src === 'Otomatis') return 'bg-brand-100/90 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300';
       return 'bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
     };
 
@@ -1142,6 +1432,8 @@
       renderTransaksi();
       renderRekening();
       renderAsetSubTabs();
+      renderSettingsSubTabs();
+      renderWidgetCards();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2744,13 +3036,17 @@
       document.querySelectorAll('.subtab-btn').forEach(btn => {
         btn.addEventListener('click', () => { state.activeSubTab = btn.dataset.subtab; renderAsetSubTabs(); if (window.lucide) lucide.createIcons(); });
       });
+      // Settings subtabs
+      document.querySelectorAll('.settab-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeSettingsSubTab = btn.dataset.settab; renderSettingsSubTabs(); if (window.lucide) lucide.createIcons(); });
+      });
 
       // Search & filters
       document.getElementById('txSearch').addEventListener('input', e => { state.txSearch = e.target.value; renderTransaksi(); if (window.lucide) lucide.createIcons(); });
       document.getElementById('txTypeFilter').addEventListener('change', e => { state.txTypeFilter = e.target.value; renderTransaksi(); if (window.lucide) lucide.createIcons(); });
 
       // Modals
-      document.getElementById('fabAddBtn').addEventListener('click', () => openTxModal());
+      initDraggableFab();
       document.getElementById('openAddHeaderBtn').addEventListener('click', () => openTxModal());
       document.getElementById('closeTxModal').addEventListener('click', () => document.getElementById('txModal').classList.add('hidden'));
       document.getElementById('closeGenericModal').addEventListener('click', () => document.getElementById('genericModal').classList.add('hidden'));
@@ -3174,6 +3470,610 @@
       });
     }
 
+    // === PENGATURAN SUBMENU & TRANSAKSI OTOMATIS ===
+    const AUTO_TX_KEY = 'jkk_auto_tx_v1';
+    const HARI_NAMES = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+
+    function loadAutoTxList() {
+      try {
+        const raw = localStorage.getItem(AUTO_TX_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAutoTxList(list) {
+      try { localStorage.setItem(AUTO_TX_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function escapeHtmlAuto(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function getIsoWeekKey(d) {
+      const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = tmp.getUTCDay() || 7;
+      tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+      return tmp.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+    }
+
+    function getSchedulePeriodInfo(rule, now = new Date()) {
+      const freq = rule.frekuensi || 'Bulanan';
+      if (freq === 'Harian') {
+        return { periodKey: formatLocalIso(now), due: true };
+      }
+      if (freq === 'Mingguan') {
+        const dow = now.getDay() === 0 ? 7 : now.getDay();
+        const targetDow = Math.min(7, Math.max(1, Number(rule.jadwal_hari) || 1));
+        return { periodKey: getIsoWeekKey(now), due: dow >= targetDow };
+      }
+      // Bulanan
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      const lastDay = new Date(y, m + 1, 0).getDate();
+      const targetDay = Math.min(lastDay, Math.max(1, Number(rule.jadwal_tanggal) || 1));
+      const periodKey = y + '-' + String(m + 1).padStart(2, '0');
+      return { periodKey, due: now.getDate() >= targetDay };
+    }
+
+    function renderSettingsSubTabs() {
+      document.querySelectorAll('.settab-btn').forEach(btn => {
+        const active = btn.dataset.settab === state.activeSettingsSubTab;
+        btn.className = 'settab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ' +
+          (active ? 'btn-accent text-white' : 'text-slate-600 dark:text-slate-400');
+      });
+      document.querySelectorAll('.settab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== 'settab-' + state.activeSettingsSubTab);
+      });
+      renderAutoTxList();
+    }
+
+    function renderAutoTxList() {
+      const wrap = document.getElementById('autoTxList');
+      const badge = document.getElementById('autoTxCountBadge');
+      if (!wrap) return;
+      const list = loadAutoTxList();
+      const activeCount = list.filter(r => r.aktif !== false).length;
+      if (badge) badge.textContent = activeCount + ' Aktif';
+      if (!list.length) {
+        wrap.innerHTML = `<div class="p-4 rounded-2xl glass-input text-center text-xs text-slate-500 dark:text-slate-400">Belum ada jadwal transaksi otomatis. Klik <strong>Tambah Otomatis</strong> untuk menambahkan gaji, tagihan, atau cicilan rutin.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(r => {
+        const isAktif = r.aktif !== false;
+        const freq = r.frekuensi || 'Bulanan';
+        const schedText = freq === 'Harian'
+          ? 'Setiap hari'
+          : (freq === 'Mingguan' ? 'Tiap ' + (HARI_NAMES[Number(r.jadwal_hari) || 1] || 'Senin') : 'Tiap tgl ' + (Number(r.jadwal_tanggal) || 1));
+        const rekText = r.rekening_asal && r.rekening_tujuan
+          ? `${escapeHtmlAuto(r.rekening_asal)} → ${escapeHtmlAuto(r.rekening_tujuan)}`
+          : escapeHtmlAuto(r.rekening_asal || r.rekening_tujuan || '-');
+        const amountColor = r.tipe === 'Pemasukan'
+          ? 'text-emerald-600 dark:text-emerald-400'
+          : (r.tipe === 'Pengeluaran' ? 'text-rose-600 dark:text-rose-400' : 'text-sky-600 dark:text-sky-400');
+        const amountPrefix = r.tipe === 'Pemasukan' ? '+' : (r.tipe === 'Pengeluaran' ? '-' : '');
+        const lastRun = r.last_run_period ? ` • Terakhir: ${escapeHtmlAuto(r.last_run_period)}` : '';
+        return `
+          <div class="p-3.5 rounded-2xl glass-input flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isAktif ? '' : 'opacity-65'}">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-bold truncate">${escapeHtmlAuto(r.catatan)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${entityBadge(r.entitas)}">${escapeHtmlAuto(r.entitas)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${isAktif ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">${isAktif ? 'Aktif' : 'Jeda'}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                ${escapeHtmlAuto(schedText)} (${escapeHtmlAuto(freq)}) • ${escapeHtmlAuto(String(r.tipe).replace('_', ' '))}${r.kategori ? ' • ' + escapeHtmlAuto(r.kategori) : ''} • ${rekText}${lastRun}
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span class="text-xs sm:text-sm font-bold tabular-nums ${amountColor}">${amountPrefix}${rupiah(r.nominal)}</span>
+              <button type="button" data-auto-toggle="${escapeHtmlAuto(r.id)}" title="${isAktif ? 'Jeda' : 'Aktifkan'}"
+                class="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+                <i data-lucide="${isAktif ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-auto-edit="${escapeHtmlAuto(r.id)}" title="Edit"
+                class="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-auto-del="${escapeHtmlAuto(r.id)}" title="Hapus"
+                class="p-1.5 rounded-lg hover:bg-rose-100/70 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateAutoTxFormFields() {
+      const freq = document.getElementById('autoTxFrekuensi').value;
+      const jadwalWrap = document.getElementById('autoTxJadwalWrap');
+      const jadwalLabel = document.getElementById('autoTxJadwalLabel');
+      const tglInput = document.getElementById('autoTxTanggal');
+      const hariSel = document.getElementById('autoTxHari');
+      if (freq === 'Harian') {
+        jadwalWrap.classList.add('opacity-50');
+        tglInput.classList.add('hidden');
+        hariSel.classList.add('hidden');
+        jadwalLabel.textContent = 'Otomatis tiap hari';
+      } else if (freq === 'Mingguan') {
+        jadwalWrap.classList.remove('opacity-50');
+        tglInput.classList.add('hidden');
+        hariSel.classList.remove('hidden');
+        jadwalLabel.textContent = 'Hari';
+      } else {
+        jadwalWrap.classList.remove('opacity-50');
+        tglInput.classList.remove('hidden');
+        hariSel.classList.add('hidden');
+        jadwalLabel.textContent = 'Tanggal (1–31)';
+      }
+
+      const tipe = document.getElementById('autoTxTipe').value;
+      const rule = TX_RULES[tipe] || { asal: true, tujuan: false, kat: true };
+      document.getElementById('autoTxKategoriWrap').classList.toggle('hidden', !rule.kat);
+      document.getElementById('autoTxAsalWrap').classList.toggle('hidden', !rule.asal);
+      document.getElementById('autoTxTujuanWrap').classList.toggle('hidden', !rule.tujuan);
+
+      const katSel = document.getElementById('autoTxKategori');
+      const curKat = katSel.value;
+      const cats = tipe === 'Pemasukan'
+        ? (state.data.master.kategoriMasuk || [])
+        : (state.data.master.kategoriKeluar || []).map(c => c.nama);
+      katSel.innerHTML = cats.map(c => `<option value="${escapeHtmlAuto(c)}">${escapeHtmlAuto(c)}</option>`).join('');
+      if (curKat && cats.includes(curKat)) katSel.value = curKat;
+
+      const rekOpts = (state.data.rekening || []).map(r => `<option value="${escapeHtmlAuto(r.nama_rekening)}">${escapeHtmlAuto(r.nama_rekening)}</option>`).join('');
+      const asalSel = document.getElementById('autoTxRekAsal');
+      const tujuanSel = document.getElementById('autoTxRekTujuan');
+      const curAsal = asalSel.value;
+      const curTujuan = tujuanSel.value;
+      asalSel.innerHTML = rekOpts;
+      tujuanSel.innerHTML = rekOpts;
+      if (curAsal) asalSel.value = curAsal;
+      if (curTujuan) tujuanSel.value = curTujuan;
+    }
+
+    function openAutoTxModal(ruleId) {
+      const list = loadAutoTxList();
+      const rule = ruleId ? list.find(r => r.id === ruleId) : null;
+      document.getElementById('autoTxModalTitle').textContent = rule ? 'Edit Transaksi Otomatis' : 'Tambah Transaksi Otomatis';
+      document.getElementById('autoTxId').value = rule ? rule.id : '';
+      document.getElementById('autoTxCatatan').value = rule ? (rule.catatan || '') : '';
+      document.getElementById('autoTxFrekuensi').value = rule ? (rule.frekuensi || 'Bulanan') : 'Bulanan';
+      document.getElementById('autoTxTanggal').value = rule ? (rule.jadwal_tanggal || 1) : 1;
+      document.getElementById('autoTxHari').value = rule ? (rule.jadwal_hari || 1) : 1;
+      document.getElementById('autoTxEntitas').value = rule ? (rule.entitas || 'Bersama') : 'Bersama';
+      document.getElementById('autoTxTipe').value = rule ? (rule.tipe || 'Pengeluaran') : 'Pengeluaran';
+      document.getElementById('autoTxNominal').value = rule ? formatDots(rule.nominal) : '';
+      document.getElementById('autoTxAktif').checked = rule ? (rule.aktif !== false) : true;
+      updateAutoTxFormFields();
+      if (rule) {
+        if (rule.kategori) document.getElementById('autoTxKategori').value = rule.kategori;
+        if (rule.rekening_asal) document.getElementById('autoTxRekAsal').value = rule.rekening_asal;
+        if (rule.rekening_tujuan) document.getElementById('autoTxRekTujuan').value = rule.rekening_tujuan;
+      }
+      attachRibuanHandler(document.getElementById('autoTxNominal'));
+      document.getElementById('autoTxModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function runDueAutoTransactions(manual = false) {
+      const list = loadAutoTxList();
+      if (!list.length) {
+        if (manual) showToast('Belum ada jadwal transaksi otomatis.');
+        return 0;
+      }
+      const now = new Date();
+      const todayIso = formatLocalIso(now);
+      let added = 0;
+      const createdRecords = [];
+
+      list.forEach(rule => {
+        if (rule.aktif === false) return;
+        const info = getSchedulePeriodInfo(rule, now);
+        if (!info.due) return;
+        if (rule.last_run_period === info.periodKey) return;
+        const nom = Number(rule.nominal) || 0;
+        if (nom <= 0) return;
+        const txRule = TX_RULES[rule.tipe] || { asal: true, tujuan: false, kat: true };
+        const rec = {
+          id: generateTxId(),
+          tanggal: todayIso,
+          tipe: rule.tipe,
+          rekening_asal: txRule.asal ? (rule.rekening_asal || '') : '',
+          rekening_tujuan: txRule.tujuan ? (rule.rekening_tujuan || '') : '',
+          kategori: txRule.kat ? (rule.kategori || '') : '',
+          nominal: nom,
+          catatan: rule.catatan || 'Transaksi Otomatis',
+          entitas: rule.entitas || 'Bersama',
+          ref_id: '',
+          sumber_input: 'Otomatis'
+        };
+        state.data.transaksi.unshift(rec);
+        createdRecords.push(rec);
+        rule.last_run_period = info.periodKey;
+        added++;
+      });
+
+      if (added > 0) {
+        saveAutoTxList(list);
+        saveState();
+        renderAll();
+        createdRecords.forEach(rec => {
+          if (typeof pushTxRemote === 'function') pushTxRemote('add', rec);
+        });
+        showToast(`${added} transaksi otomatis berhasil dicatat ke jurnal.`);
+      } else if (manual) {
+        showToast('Tidak ada transaksi otomatis yang jatuh tempo saat ini.');
+      }
+      return added;
+    }
+
+    function bindAutoTxEvents() {
+      const openBtn = document.getElementById('openAutoTxModalBtn');
+      const runBtn = document.getElementById('runAutoTxNowBtn');
+      const closeBtn = document.getElementById('closeAutoTxModal');
+      const form = document.getElementById('autoTxForm');
+      const listWrap = document.getElementById('autoTxList');
+      if (openBtn) openBtn.addEventListener('click', () => openAutoTxModal(null));
+      if (runBtn) runBtn.addEventListener('click', () => runDueAutoTransactions(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => document.getElementById('autoTxModal').classList.add('hidden'));
+      document.getElementById('autoTxFrekuensi').addEventListener('change', updateAutoTxFormFields);
+      document.getElementById('autoTxTipe').addEventListener('change', updateAutoTxFormFields);
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('autoTxId').value.trim();
+          const catatan = document.getElementById('autoTxCatatan').value.trim();
+          const frekuensi = document.getElementById('autoTxFrekuensi').value;
+          const jadwal_tanggal = Math.min(31, Math.max(1, Number(document.getElementById('autoTxTanggal').value) || 1));
+          const jadwal_hari = Math.min(7, Math.max(1, Number(document.getElementById('autoTxHari').value) || 1));
+          const entitas = document.getElementById('autoTxEntitas').value;
+          const tipe = document.getElementById('autoTxTipe').value;
+          const nominal = parseDots(document.getElementById('autoTxNominal').value);
+          const aktif = document.getElementById('autoTxAktif').checked;
+          if (!catatan) { showToast('Keterangan transaksi wajib diisi.'); return; }
+          if (nominal <= 0) { showToast('Nominal harus lebih dari 0.'); return; }
+          const rule = TX_RULES[tipe] || { asal: true, tujuan: false, kat: true };
+          const list = loadAutoTxList();
+          const payload = {
+            id: id || ('AUTO' + Date.now() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()),
+            catatan,
+            frekuensi,
+            jadwal_tanggal,
+            jadwal_hari,
+            entitas,
+            tipe,
+            nominal,
+            kategori: rule.kat ? (document.getElementById('autoTxKategori').value || '') : '',
+            rekening_asal: rule.asal ? (document.getElementById('autoTxRekAsal').value || '') : '',
+            rekening_tujuan: rule.tujuan ? (document.getElementById('autoTxRekTujuan').value || '') : '',
+            aktif,
+            last_run_period: ''
+          };
+          const idx = list.findIndex(r => r.id === payload.id);
+          if (idx >= 0) {
+            payload.last_run_period = list[idx].last_run_period || '';
+            list[idx] = payload;
+          } else {
+            list.unshift(payload);
+          }
+          saveAutoTxList(list);
+          document.getElementById('autoTxModal').classList.add('hidden');
+          renderAutoTxList();
+          showToast(idx >= 0 ? 'Jadwal otomatis diperbarui.' : 'Jadwal otomatis ditambahkan.');
+        });
+      }
+
+      if (listWrap) {
+        listWrap.addEventListener('click', (e) => {
+          const tBtn = e.target.closest('[data-auto-toggle]');
+          if (tBtn) {
+            const list = loadAutoTxList();
+            const item = list.find(r => r.id === tBtn.dataset.autoToggle);
+            if (!item) return;
+            item.aktif = item.aktif === false;
+            saveAutoTxList(list);
+            renderAutoTxList();
+            showToast(item.aktif ? 'Jadwal otomatis diaktifkan.' : 'Jadwal otomatis dijeda.');
+            return;
+          }
+          const eBtn = e.target.closest('[data-auto-edit]');
+          if (eBtn) {
+            openAutoTxModal(eBtn.dataset.autoEdit);
+            return;
+          }
+          const dBtn = e.target.closest('[data-auto-del]');
+          if (dBtn) {
+            const delId = dBtn.dataset.autoDel;
+            openConfirm('Hapus jadwal otomatis?', 'Transaksi yang sudah tercatat di jurnal tidak akan ikut terhapus.', () => {
+              const next = loadAutoTxList().filter(r => r.id !== delId);
+              saveAutoTxList(next);
+              renderAutoTxList();
+              showToast('Jadwal otomatis dihapus.');
+            });
+          }
+        });
+      }
+    }
+
+    // === DRAGGABLE FLOATING ACTION BUTTON (+) ===
+    const FAB_POS_KEY = 'jkk_fab_pos_v1';
+
+    function clampFabPos(x, y, btn) {
+      const w = btn.offsetWidth || 56;
+      const h = btn.offsetHeight || 56;
+      const pad = 8;
+      const maxX = Math.max(pad, window.innerWidth - w - pad);
+      const maxY = Math.max(pad, window.innerHeight - h - pad);
+      return {
+        x: Math.min(maxX, Math.max(pad, x)),
+        y: Math.min(maxY, Math.max(pad, y))
+      };
+    }
+
+    function applyFabPos(btn, pos) {
+      if (!btn || !pos) return;
+      const clamped = clampFabPos(pos.x, pos.y, btn);
+      btn.style.right = 'auto';
+      btn.style.bottom = 'auto';
+      btn.style.left = clamped.x + 'px';
+      btn.style.top = clamped.y + 'px';
+    }
+
+    function resetFabPos() {
+      const btn = document.getElementById('fabAddBtn');
+      if (!btn) return;
+      btn.style.left = '';
+      btn.style.top = '';
+      btn.style.right = '';
+      btn.style.bottom = '';
+      try { localStorage.removeItem(FAB_POS_KEY); } catch (e) {}
+      showToast('Posisi tombol + dikembalikan ke semula.');
+    }
+
+    function initDraggableFab() {
+      const btn = document.getElementById('fabAddBtn');
+      if (!btn || btn.dataset.dragBound) return;
+      btn.dataset.dragBound = '1';
+
+      // Restore saved position
+      try {
+        const raw = localStorage.getItem(FAB_POS_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+            requestAnimationFrame(() => applyFabPos(btn, saved));
+          }
+        }
+      } catch (e) {}
+
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = btn.getBoundingClientRect();
+        origLeft = rect.left;
+        origTop = rect.top;
+        btn.setPointerCapture && btn.setPointerCapture(e.pointerId);
+        btn.style.transition = 'none';
+      });
+
+      btn.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) > 6) {
+          moved = true;
+          btn.classList.add('scale-110');
+        }
+        if (moved) {
+          const pos = clampFabPos(origLeft + dx, origTop + dy, btn);
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+          btn.style.left = pos.x + 'px';
+          btn.style.top = pos.y + 'px';
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        btn.style.transition = '';
+        btn.classList.remove('scale-110');
+        btn.releasePointerCapture && btn.releasePointerCapture(e.pointerId);
+        if (moved) {
+          const rect = btn.getBoundingClientRect();
+          try {
+            localStorage.setItem(FAB_POS_KEY, JSON.stringify({ x: Math.round(rect.left), y: Math.round(rect.top) }));
+          } catch (err) {}
+        } else {
+          openTxModal();
+        }
+      };
+
+      btn.addEventListener('pointerup', endDrag);
+      btn.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('resize', () => {
+        try {
+          const raw = localStorage.getItem(FAB_POS_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+            applyFabPos(btn, saved);
+          }
+        } catch (e) {}
+      });
+    }
+
+    // === MODE WIDGET RINGKAS ANDROID ===
+    function buildEssentialWidgetHtml(isFullscreen) {
+      const today = new Date();
+      const monthKey = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+      const totalLiquid = (state.data.rekening || []).reduce((acc, r) => acc + computeAccountBalance(r.nama_rekening), 0);
+      let pemasukan = 0;
+      let pengeluaran = 0;
+      (state.data.transaksi || []).forEach(t => {
+        if (String(t.tanggal || '').slice(0, 7) !== monthKey) return;
+        const nom = Number(t.nominal) || 0;
+        if (t.tipe === 'Pemasukan') pemasukan += nom;
+        if (t.tipe === 'Pengeluaran') pengeluaran += nom;
+      });
+      const totalBudget = ((state.data.master && state.data.master.kategoriKeluar) || []).reduce((a, c) => a + (Number(c.budget) || 0), 0);
+      const sisaBudget = totalBudget - pengeluaran;
+      const pct = totalBudget > 0 ? Math.min(100, Math.round((pengeluaran / totalBudget) * 100)) : 0;
+      const barColor = pct >= 90 ? 'bg-rose-500' : (pct >= 70 ? 'bg-amber-500' : 'bg-emerald-500');
+
+      const latest3 = [...(state.data.transaksi || [])]
+        .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')))
+        .slice(0, 3);
+
+      const latestHtml = latest3.length ? latest3.map(t => {
+        const clr = t.tipe === 'Pemasukan' ? 'text-emerald-600 dark:text-emerald-400' : (t.tipe === 'Pengeluaran' ? 'text-rose-600 dark:text-rose-400' : 'text-sky-600 dark:text-sky-400');
+        const pfx = t.tipe === 'Pemasukan' ? '+' : (t.tipe === 'Pengeluaran' ? '-' : '');
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/50 dark:border-slate-700/50 last:border-b-0">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold truncate">${escapeHtmlAuto(t.catatan || t.kategori || t.tipe)}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtmlAuto(t.tanggal || '')}</div>
+            </div>
+            <div class="text-[11px] font-bold tabular-nums shrink-0 ${clr}">${pfx}${rupiah(t.nominal)}</div>
+          </div>
+        `;
+      }).join('') : `<div class="text-[11px] text-slate-500 dark:text-slate-400 py-2 text-center">Belum ada transaksi.</div>`;
+
+      return `
+        <div class="${isFullscreen ? 'glass-strong' : 'glass'} rounded-3xl p-4 space-y-3 border border-white/50 dark:border-slate-700/50">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Saldo Likuid</div>
+              <div class="text-xl font-extrabold tabular-nums text-brand-700 dark:text-brand-300 leading-tight">${rupiah(totalLiquid)}</div>
+            </div>
+            <button type="button" data-widget-add class="px-3 py-2 rounded-xl btn-accent text-white text-xs font-bold flex items-center gap-1 shrink-0 active:scale-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Catat
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-2xl glass-input">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">Pemasukan</div>
+              <div class="text-xs font-bold tabular-nums text-emerald-600 dark:text-emerald-400">${rupiah(pemasukan)}</div>
+            </div>
+            <div class="p-2.5 rounded-2xl glass-input">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">Pengeluaran</div>
+              <div class="text-xs font-bold tabular-nums text-rose-600 dark:text-rose-400">${rupiah(pengeluaran)}</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-semibold text-slate-600 dark:text-slate-300">Sisa Budget (${monthKey})</span>
+              <span class="font-bold tabular-nums ${sisaBudget < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200'}">${rupiah(sisaBudget)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="pt-1">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">3 Transaksi Terakhir</div>
+            ${latestHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWidgetCards() {
+      const preview = document.getElementById('widgetPreviewWrap');
+      if (preview) preview.innerHTML = buildEssentialWidgetHtml(false);
+      const full = document.getElementById('widgetFullscreenContent');
+      if (full) full.innerHTML = buildEssentialWidgetHtml(true);
+      const pl = document.getElementById('widgetPeriodLabel');
+      if (pl) {
+        const now = new Date();
+        pl.textContent = (MONTH_NAMES[now.getMonth()] || '') + ' ' + now.getFullYear();
+      }
+      document.querySelectorAll('[data-widget-add]').forEach(b => {
+        b.onclick = () => openTxModal();
+      });
+    }
+
+    function setWidgetMode(on) {
+      const view = document.getElementById('widgetView');
+      if (!view) return;
+      view.classList.toggle('hidden', !on);
+      if (on) {
+        renderWidgetCards();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function bindWidgetEvents() {
+      const resetBtn = document.getElementById('resetFabPosBtn');
+      if (resetBtn) resetBtn.addEventListener('click', resetFabPos);
+      const openBtn = document.getElementById('openWidgetModeBtn');
+      if (openBtn) openBtn.addEventListener('click', () => setWidgetMode(true));
+      const exitBtn = document.getElementById('exitWidgetModeBtn');
+      if (exitBtn) exitBtn.addEventListener('click', () => {
+        setWidgetMode(false);
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete('view');
+          window.history.replaceState({}, '', u.toString());
+        } catch (e) {}
+      });
+      const copyBtn = document.getElementById('copyWidgetUrlBtn');
+      if (copyBtn) copyBtn.addEventListener('click', () => {
+        let url = '';
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set('view', 'widget');
+          url = u.toString();
+        } catch (e) {
+          url = window.location.href.split('?')[0] + '?view=widget';
+        }
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Link Widget disalin!'); } catch (e) { showToast('Gagal menyalin link.'); }
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link Widget disalin!')).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+      const wPriv = document.getElementById('widgetPrivacyBtn');
+      if (wPriv) wPriv.addEventListener('click', () => {
+        hideNominal = !hideNominal;
+        try { localStorage.setItem(PRIVACY_KEY, hideNominal ? '1' : '0'); } catch (e) {}
+        updatePrivacyIcons();
+        renderAll();
+      });
+      const wSync = document.getElementById('widgetSyncBtn');
+      if (wSync) wSync.addEventListener('click', () => {
+        if (typeof syncWithAppsScript === 'function') syncWithAppsScript();
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       try {
         if (localStorage.getItem(THEME_KEY) === 'dark') document.documentElement.classList.add('dark');
@@ -3189,7 +4089,19 @@
       }
       populateYearFilter();
       bindEvents();
+      bindAutoTxEvents();
+      bindWidgetEvents();
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const tabParam = sp.get('tab');
+        if (tabParam && ['dashboard', 'transaksi', 'rekening', 'aset', 'pengaturan'].includes(tabParam)) {
+          state.activeTab = tabParam;
+        }
+        if (sp.get('view') === 'widget') setWidgetMode(true);
+        if (sp.get('action') === 'add') setTimeout(() => openTxModal(), 250);
+      } catch (e) {}
       renderAll();
+      setTimeout(() => runDueAutoTransactions(false), 700);
     });
   </script>
 
