@@ -1148,6 +1148,49 @@
       return formatLocalIso(new Date());
     }
 
+    function nowTimestamp() {
+      const d = new Date();
+      return formatLocalIso(d) + ' ' +
+        String(d.getHours()).padStart(2, '0') + ':' +
+        String(d.getMinutes()).padStart(2, '0') + ':' +
+        String(d.getSeconds()).padStart(2, '0');
+    }
+
+    function getTxSortTime(t) {
+      if (t && t.updated_at) {
+        const raw = String(t.updated_at).trim().replace(' ', 'T');
+        const ms = Date.parse(raw);
+        if (Number.isFinite(ms)) return ms;
+      }
+      if (t && t.id) {
+        const m = String(t.id).match(/^TRX(\d{10,13})/);
+        if (m) return Number(m[1]) || 0;
+      }
+      return 0;
+    }
+
+    function compareTxNewestFirst(a, b) {
+      const cmpDate = String(b.tanggal || '').localeCompare(String(a.tanggal || ''));
+      if (cmpDate !== 0) return cmpDate;
+      const cmpTime = getTxSortTime(b) - getTxSortTime(a);
+      if (cmpTime !== 0) return cmpTime;
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    }
+
+    function sortCategoriesAlpha() {
+      if (!state || !state.data || !state.data.master) return;
+      if (Array.isArray(state.data.master.kategoriKeluar)) {
+        state.data.master.kategoriKeluar.sort((a, b) =>
+          String((a && a.nama) || '').localeCompare(String((b && b.nama) || ''), 'id', { sensitivity: 'base' })
+        );
+      }
+      if (Array.isArray(state.data.master.kategoriMasuk)) {
+        state.data.master.kategoriMasuk.sort((a, b) =>
+          String(a || '').localeCompare(String(b || ''), 'id', { sensitivity: 'base' })
+        );
+      }
+    }
+
     // Format angka ke pemisah ribuan Indonesia (1.000.000)
     // Format angka ribuan Indonesia (titik) + desimal koma hingga 2 angka (mis. 1.250.000,75)
     function formatDots(value) {
@@ -1287,6 +1330,10 @@
             const names = parsed.master.kategoriKeluar.map(c => String(c.nama).toLowerCase());
             if (!names.includes('jasa')) parsed.master.kategoriKeluar.push({ nama: 'Jasa', budget: 300000 });
             if (!names.includes('sosial')) parsed.master.kategoriKeluar.push({ nama: 'Sosial', budget: 300000 });
+            parsed.master.kategoriKeluar.sort((a, b) => String((a && a.nama) || '').localeCompare(String((b && b.nama) || ''), 'id', { sensitivity: 'base' }));
+          }
+          if (parsed && parsed.master && Array.isArray(parsed.master.kategoriMasuk)) {
+            parsed.master.kategoriMasuk.sort((a, b) => String(a || '').localeCompare(String(b || ''), 'id', { sensitivity: 'base' }));
           }
           return parsed;
         }
@@ -1427,6 +1474,7 @@
     }
 
     function renderAll() {
+      sortCategoriesAlpha();
       renderNavAndPills();
       renderDashboard();
       renderTransaksi();
@@ -1818,7 +1866,7 @@
         .filter(t => matchesEntity(t.entitas))
         .filter(t => state.txTypeFilter === 'Semua' || t.tipe === state.txTypeFilter)
         .filter(t => !q || (t.catatan + ' ' + t.kategori + ' ' + t.tipe + ' ' + t.rekening_asal + ' ' + t.rekening_tujuan).toLowerCase().includes(q))
-        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+        .sort(compareTxNewestFirst);
 
       const container = document.getElementById('txListContainer');
       if (!rows.length) {
@@ -2454,6 +2502,7 @@
     }
 
     function openBudgetModal() {
+      sortCategoriesAlpha();
       const form = document.getElementById('genericForm');
       document.getElementById('genericModalTitle').textContent = 'Atur Budget Bulanan per Kategori';
       form.dataset.kind = 'budget';
@@ -2513,6 +2562,7 @@
     }
 
     function openIncomeCatModal() {
+      sortCategoriesAlpha();
       const form = document.getElementById('genericForm');
       document.getElementById('genericModalTitle').textContent = 'Atur Kategori Pemasukan';
       form.dataset.kind = 'incomeCat';
@@ -3207,7 +3257,8 @@
           kategori: katVal,
           ref_id: rule.ref ? document.getElementById('txRefId').value : '',
           catatan: document.getElementById('txCatatan').value.trim(),
-          sumber_input: document.getElementById('txSource').value || 'Manual'
+          sumber_input: document.getElementById('txSource').value || 'Manual',
+          updated_at: nowTimestamp()
         };
         const idx = state.data.transaksi.findIndex(t => t.id === id);
         if (idx >= 0) state.data.transaksi[idx] = record;
@@ -3340,11 +3391,15 @@
             if (nama) nextInc.push(nama);
           }
           if (!nextInc.length) { showToast('Minimal harus ada 1 kategori pemasukan.'); return; }
+          nextInc.sort((a, b) => String(a).localeCompare(String(b), 'id', { sensitivity: 'base' }));
           state.data.master.kategoriMasuk = nextInc;
           saveState();
           document.getElementById('genericModal').classList.add('hidden');
           renderAll();
-          showToast('Kategori pemasukan berhasil diperbarui!');
+          showToast('Kategori pemasukan diperbarui & disinkronkan!');
+          if (typeof pushMasterCategoriesRemote === 'function') {
+            pushMasterCategoriesRemote('Kategori Pemasukan', nextInc.map(nama => ({ nama_item: nama, budget_bulanan: 0 })));
+          }
           return;
         }
         if (kind === 'budget') {
@@ -3358,11 +3413,15 @@
             nextCats.push({ nama, budget });
           }
           if (!nextCats.length) { showToast('Minimal harus ada 1 kategori.'); return; }
+          nextCats.sort((a, b) => String(a.nama).localeCompare(String(b.nama), 'id', { sensitivity: 'base' }));
           state.data.master.kategoriKeluar = nextCats;
           saveState();
           document.getElementById('genericModal').classList.add('hidden');
           renderAll();
-          showToast('Budget per kategori berhasil diperbarui!');
+          showToast('Budget & kategori diperbarui & disinkronkan!');
+          if (typeof pushMasterCategoriesRemote === 'function') {
+            pushMasterCategoriesRemote('Kategori Pengeluaran', nextCats.map(c => ({ nama_item: c.nama, budget_bulanan: c.budget })));
+          }
           return;
         }
         const obj = Object.fromEntries(fd.entries());
@@ -3623,9 +3682,10 @@
 
       const katSel = document.getElementById('autoTxKategori');
       const curKat = katSel.value;
-      const cats = tipe === 'Pemasukan'
-        ? (state.data.master.kategoriMasuk || [])
-        : (state.data.master.kategoriKeluar || []).map(c => c.nama);
+      const cats = (tipe === 'Pemasukan'
+        ? [...(state.data.master.kategoriMasuk || [])]
+        : (state.data.master.kategoriKeluar || []).map(c => c.nama)
+      ).sort((a, b) => String(a).localeCompare(String(b), 'id', { sensitivity: 'base' }));
       katSel.innerHTML = cats.map(c => `<option value="${escapeHtmlAuto(c)}">${escapeHtmlAuto(c)}</option>`).join('');
       if (curKat && cats.includes(curKat)) katSel.value = curKat;
 
@@ -3694,7 +3754,8 @@
           catatan: rule.catatan || 'Transaksi Otomatis',
           entitas: rule.entitas || 'Bersama',
           ref_id: '',
-          sumber_input: 'Otomatis'
+          sumber_input: 'Otomatis',
+          updated_at: nowTimestamp()
         };
         state.data.transaksi.unshift(rec);
         createdRecords.push(rec);
@@ -3708,6 +3769,11 @@
         renderAll();
         createdRecords.forEach(rec => {
           if (typeof pushTxRemote === 'function') pushTxRemote('add', rec);
+        });
+        list.forEach(rule => {
+          if (rule.aktif !== false && typeof pushSheetRemote === 'function') {
+            pushSheetRemote('Transaksi_Otomatis', 'update', rule);
+          }
         });
         showToast(`${added} transaksi otomatis berhasil dicatat ke jurnal.`);
       } else if (manual) {
@@ -3770,6 +3836,9 @@
           document.getElementById('autoTxModal').classList.add('hidden');
           renderAutoTxList();
           showToast(idx >= 0 ? 'Jadwal otomatis diperbarui.' : 'Jadwal otomatis ditambahkan.');
+          if (typeof pushSheetRemote === 'function') {
+            pushSheetRemote('Transaksi_Otomatis', idx >= 0 ? 'update' : 'add', payload);
+          }
         });
       }
 
@@ -3784,6 +3853,9 @@
             saveAutoTxList(list);
             renderAutoTxList();
             showToast(item.aktif ? 'Jadwal otomatis diaktifkan.' : 'Jadwal otomatis dijeda.');
+            if (typeof pushSheetRemote === 'function') {
+              pushSheetRemote('Transaksi_Otomatis', 'update', item);
+            }
             return;
           }
           const eBtn = e.target.closest('[data-auto-edit]');
@@ -3799,6 +3871,9 @@
               saveAutoTxList(next);
               renderAutoTxList();
               showToast('Jadwal otomatis dihapus.');
+              if (typeof pushSheetRemote === 'function') {
+                pushSheetRemote('Transaksi_Otomatis', 'delete', { id: delId });
+              }
             });
           }
         });
@@ -3943,7 +4018,7 @@
       const barColor = pct >= 90 ? 'bg-rose-500' : (pct >= 70 ? 'bg-amber-500' : 'bg-emerald-500');
 
       const latest3 = [...(state.data.transaksi || [])]
-        .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')))
+        .sort(compareTxNewestFirst)
         .slice(0, 3);
 
       const latestHtml = latest3.length ? latest3.map(t => {
@@ -4304,6 +4379,41 @@
       return arr;
     }
 
+    async function pushMasterCategoriesRemote(jenisMaster, items) {
+      const s = getSettings();
+      if (!s.url) return;
+      const payload = {
+        action: 'replaceMasterCategories',
+        sheet: 'Master_Data',
+        id: 'MASTER_' + jenisMaster,
+        jenis_master: jenisMaster,
+        items: items
+      };
+      if (!navigator.onLine) {
+        enqueueOffline(payload);
+        updateSyncBadge();
+        return;
+      }
+      try {
+        updateSyncBadge('Menyimpan kategori...', 'bg-sky-500 animate-pulse');
+        const res = await fetch(s.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ token: s.token || '' }, payload))
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.status === 'ok') {
+          updateSyncBadge('Tersambung • Cloud', 'bg-emerald-500');
+        } else {
+          enqueueOffline(payload);
+          updateSyncBadge('Perlu Sync Ulang', 'bg-amber-500');
+        }
+      } catch (e) {
+        enqueueOffline(payload);
+        updateSyncBadge();
+      }
+    }
+
     async function pushTxRemote(action, record) {
       return pushSheetRemote('Jurnal_Transaksi', action, record);
     }
@@ -4338,7 +4448,7 @@
           const remote = data.data;
           let countTx = 0;
           if (Array.isArray(remote.jurnal)) {
-            state.data.transaksi = remote.jurnal.map(r => ({
+            state.data.transaksi = mergePendingForSheet(remote.jurnal.map(r => ({
               id: String(r.id || generateTxId()),
               tanggal: normalizeRemoteDate(r.tanggal),
               tipe: String(r.tipe || 'Pengeluaran'),
@@ -4349,19 +4459,9 @@
               catatan: String(r.catatan || ''),
               entitas: String(r.entitas || 'Bersama'),
               ref_id: String(r.ref_id || ''),
-              sumber_input: String(r.sumber_input || 'Manual')
-            }));
-            // Pertahankan transaksi lokal yang masih menunggu antrean offline agar tidak hilang saat sync parsial
-            const pendingQ = getOfflineQueue();
-            pendingQ.forEach(item => {
-              if (item.action === 'delete') {
-                state.data.transaksi = state.data.transaksi.filter(t => t.id !== item.id);
-              } else if ((item.action === 'add' || item.action === 'update') && item.data && item.data.id) {
-                const idx = state.data.transaksi.findIndex(t => t.id === item.data.id);
-                if (idx >= 0) state.data.transaksi[idx] = item.data;
-                else state.data.transaksi.push(item.data);
-              }
-            });
+              sumber_input: String(r.sumber_input || 'Manual'),
+              updated_at: String(r.updated_at || '')
+            })), 'Jurnal_Transaksi');
             countTx = state.data.transaksi.length;
           }
           if (Array.isArray(remote.rekening) && remote.rekening.length > 0) {
@@ -4431,8 +4531,33 @@
                 katIn.push(String(m.nama_item));
               }
             });
-            if (katOut.length > 0) state.data.master.kategoriKeluar = katOut;
-            if (katIn.length > 0) state.data.master.kategoriMasuk = katIn;
+            if (katOut.length > 0) {
+              katOut.sort((a, b) => String(a.nama).localeCompare(String(b.nama), 'id', { sensitivity: 'base' }));
+              state.data.master.kategoriKeluar = katOut;
+            }
+            if (katIn.length > 0) {
+              katIn.sort((a, b) => String(a).localeCompare(String(b), 'id', { sensitivity: 'base' }));
+              state.data.master.kategoriMasuk = katIn;
+            }
+            sortCategoriesAlpha();
+          }
+          if (Array.isArray(remote.auto_tx)) {
+            const mergedAuto = mergePendingForSheet(remote.auto_tx.map(r => ({
+              id: String(r.id || ''),
+              catatan: String(r.catatan || ''),
+              frekuensi: String(r.frekuensi || 'Bulanan'),
+              jadwal_tanggal: Number(r.jadwal_tanggal) || 1,
+              jadwal_hari: Number(r.jadwal_hari) || 1,
+              entitas: String(r.entitas || 'Bersama'),
+              tipe: String(r.tipe || 'Pengeluaran'),
+              nominal: normalizeRemoteNumber(r.nominal),
+              kategori: String(r.kategori || ''),
+              rekening_asal: String(r.rekening_asal || ''),
+              rekening_tujuan: String(r.rekening_tujuan || ''),
+              aktif: r.aktif !== false && String(r.aktif).toUpperCase() !== 'FALSE',
+              last_run_period: String(r.last_run_period || '')
+            })), 'Transaksi_Otomatis');
+            saveAutoTxList(mergedAuto);
           }
           saveState();
           renderAll();
