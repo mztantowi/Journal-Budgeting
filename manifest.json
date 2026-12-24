@@ -1,0 +1,67 @@
+{
+  "name": "Jurnal Keuangan Keluarga",
+  "short_name": "Jurnal Keuangan",
+  "description": "Aplikasi pencatatan keuangan keluarga (Suami, Istri, Bersama) dengan AI struk/suara dan sinkronisasi Google Sheets.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat Transaksi",
+      "short_name": "Catat",
+      "description": "Buka cepat form pencatatan transaksi baru",
+      "url": "./index.html?action=add",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Widget Ringkas",
+      "short_name": "Widget",
+      "description": "Lihat ringkasan saldo, budget, dan 3 transaksi terakhir",
+      "url": "./index.html?view=widget",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Jurnal Transaksi",
+      "short_name": "Jurnal",
+      "description": "Buka daftar riwayat transaksi",
+      "url": "./index.html?tab=transaksi",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
