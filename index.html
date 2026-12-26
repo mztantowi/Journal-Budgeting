@@ -348,9 +348,9 @@
               <button type="button" data-period="bulan" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold transition">Bulan</button>
               <button type="button" data-period="tahun" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold transition">Tahun</button>
             </div>
-            <input type="date" id="dayFilter" value="2026-12-23"
+            <input type="date" id="dayFilter" value=""
               class="hidden px-3 py-1.5 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <input type="month" id="monthFilter" value="2026-12"
+            <input type="month" id="monthFilter" value=""
               class="px-3 py-1.5 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
             <select id="yearFilter"
               class="hidden px-3 py-1.5 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
@@ -1325,11 +1325,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          // Pastikan kategori Jasa & Sosial selalu tersedia walau data lama sudah tersimpan
           if (parsed && parsed.master && Array.isArray(parsed.master.kategoriKeluar)) {
-            const names = parsed.master.kategoriKeluar.map(c => String(c.nama).toLowerCase());
-            if (!names.includes('jasa')) parsed.master.kategoriKeluar.push({ nama: 'Jasa', budget: 300000 });
-            if (!names.includes('sosial')) parsed.master.kategoriKeluar.push({ nama: 'Sosial', budget: 300000 });
             parsed.master.kategoriKeluar.sort((a, b) => String((a && a.nama) || '').localeCompare(String((b && b.nama) || ''), 'id', { sensitivity: 'base' }));
           }
           if (parsed && parsed.master && Array.isArray(parsed.master.kategoriMasuk)) {
@@ -1351,9 +1347,9 @@
       activeSettingsSubTab: 'tampilan',
       entityFilter: 'Semua',
       periodMode: 'bulan', // 'hari' | 'bulan' | 'tahun'
-      dayFilter: '2026-12-23',
-      monthFilter: '2026-12',
-      yearFilter: '2026',
+      dayFilter: getTodayIso(),
+      monthFilter: getTodayIso().slice(0, 7),
+      yearFilter: getTodayIso().slice(0, 4),
       txSearch: '',
       txTypeFilter: 'Semua',
       charts: { trend: null, expense: null, cashflow: null },
@@ -1464,11 +1460,33 @@
       return state.entityFilter === 'Semua' || ent === state.entityFilter;
     }
 
+    let _lastPeriodAutoDate = getTodayIso();
+
+    function syncPeriodFiltersToToday() {
+      const today = getTodayIso();
+      state.dayFilter = today;
+      state.monthFilter = today.slice(0, 7);
+      state.yearFilter = today.slice(0, 4);
+      _lastPeriodAutoDate = today;
+      const dEl = document.getElementById('dayFilter');
+      const mEl = document.getElementById('monthFilter');
+      if (dEl) dEl.value = state.dayFilter;
+      if (mEl) mEl.value = state.monthFilter;
+      populateYearFilter();
+      const yEl = document.getElementById('yearFilter');
+      if (yEl) yEl.value = state.yearFilter;
+    }
+
     function populateYearFilter() {
       const sel = document.getElementById('yearFilter');
+      if (!sel) return;
+      const curYear = new Date().getFullYear();
+      const selectedYear = Number(state.yearFilter) || curYear;
+      const maxY = Math.max(curYear, selectedYear);
+      const minY = Math.min(curYear - 9, 2017);
       let opts = '';
-      for (let y = 2026; y >= 2017; y--) {
-        opts += `<option value="${y}" ${String(y) === state.yearFilter ? 'selected' : ''}>${y}</option>`;
+      for (let y = maxY; y >= minY; y--) {
+        opts += `<option value="${y}" ${String(y) === String(state.yearFilter) ? 'selected' : ''}>${y}</option>`;
       }
       sel.innerHTML = opts;
     }
@@ -1565,7 +1583,7 @@
       }
 
       // tahun (10 tahun ke belakang)
-      const endY = parseInt(state.yearFilter, 10) || 2026;
+      const endY = parseInt(state.yearFilter, 10) || new Date().getFullYear();
       for (let i = 9; i >= 0; i--) {
         const y = String(endY - i);
         labels.push(y);
@@ -1795,9 +1813,14 @@
 
 
       // Budget Progress
+      const expByCatNorm = {};
+      Object.keys(expByCat).forEach(k => {
+        const nk = String(k || '').trim().toLowerCase();
+        expByCatNorm[nk] = (expByCatNorm[nk] || 0) + (expByCat[k] || 0);
+      });
       const activeCats = state.data.master.kategoriKeluar;
       document.getElementById('budgetProgressList').innerHTML = activeCats.map(c => {
-        const spent = expByCat[c.nama] || 0;
+        const spent = expByCatNorm[String(c.nama || '').trim().toLowerCase()] || 0;
         const bdg = Math.round(c.budget * mult);
         const pct = bdg > 0 ? Math.min(100, Math.round((spent / bdg) * 100)) : 0;
         const barColor = spent > bdg ? 'bg-rose-500' : pct > 75 ? 'bg-amber-500' : 'bg-brand-600';
@@ -2174,7 +2197,7 @@
       }
 
       // 2. Tanggal (DD/MM/YYYY atau YYYY-MM-DD)
-      let tanggal = '2026-12-23';
+      let tanggal = getTodayIso();
       const mIso = combined.match(/(\d{4}-\d{2}-\d{2})/);
       const mId = combined.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
       if (mIso) { tanggal = mIso[1]; reasons.push('Tanggal: ' + tanggal); }
@@ -2731,7 +2754,7 @@
             'Pahami konteks transaksi (bukan hanya menebak angka terbesar: abaikan nomor referensi, kembalian, subtotal jika ada Grand Total / Total Bayar).',
             'Jika bukti transfer mencantumkan biaya admin terpisah, pisahkan ke field biaya_admin.',
             'Kembalikan HANYA JSON murni valid tanpa markdown dengan key:',
-            '- tanggal: YYYY-MM-DD (default 2026-12-23 jika tidak tertera)',
+            '- tanggal: YYYY-MM-DD (default ' + getTodayIso() + ' jika tidak tertera)',
             '- tipe: salah satu dari [Pemasukan, Pengeluaran, Transfer, Investasi_Beli, Investasi_Jual, Sinking_Setor, Sinking_Tarik, Hutang_Terima, Hutang_Bayar, Piutang_Beri, Piutang_Terima]',
             '- entitas: salah satu dari [Suami, Istri, Bersama]',
             '- nominal: integer Rupiah murni tanpa titik/Rp (total transaksi utama)',
@@ -2812,7 +2835,7 @@
         if (cfg.autoSaveAi && Number(draft.nominal) > 0) {
           const rec = {
             id: generateTxId(),
-            tanggal: draft.tanggal || '2026-12-23',
+            tanggal: draft.tanggal || getTodayIso(),
             tipe: draft.tipe || 'Pengeluaran',
             entitas: draft.entitas || 'Bersama',
             nominal: Number(draft.nominal),
@@ -3562,15 +3585,29 @@
       return tmp.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
     }
 
+    function normalizePeriodKey(val, freq) {
+      const s = String(val || '').trim().replace(/^'/, '');
+      if (!s) return '';
+      if ((freq || 'Bulanan') === 'Bulanan') {
+        const m = s.match(/^(\d{4}-\d{2})/);
+        if (m) return m[1];
+      }
+      if (freq === 'Harian') {
+        const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (m) return m[1];
+      }
+      return s;
+    }
+
     function getSchedulePeriodInfo(rule, now = new Date()) {
       const freq = rule.frekuensi || 'Bulanan';
       if (freq === 'Harian') {
-        return { periodKey: formatLocalIso(now), due: true };
+        return { periodKey: formatLocalIso(now), due: true, isPastToday: false };
       }
       if (freq === 'Mingguan') {
         const dow = now.getDay() === 0 ? 7 : now.getDay();
         const targetDow = Math.min(7, Math.max(1, Number(rule.jadwal_hari) || 1));
-        return { periodKey: getIsoWeekKey(now), due: dow >= targetDow };
+        return { periodKey: getIsoWeekKey(now), due: dow >= targetDow, isPastToday: dow > targetDow };
       }
       // Bulanan
       const y = now.getFullYear();
@@ -3578,7 +3615,7 @@
       const lastDay = new Date(y, m + 1, 0).getDate();
       const targetDay = Math.min(lastDay, Math.max(1, Number(rule.jadwal_tanggal) || 1));
       const periodKey = y + '-' + String(m + 1).padStart(2, '0');
-      return { periodKey, due: now.getDate() >= targetDay };
+      return { periodKey, due: now.getDate() >= targetDay, isPastToday: now.getDate() > targetDay };
     }
 
     function renderSettingsSubTabs() {
@@ -3734,14 +3771,31 @@
       const todayIso = formatLocalIso(now);
       let added = 0;
       const createdRecords = [];
+      const changedRules = [];
 
       list.forEach(rule => {
         if (rule.aktif === false) return;
+        const freq = rule.frekuensi || 'Bulanan';
         const info = getSchedulePeriodInfo(rule, now);
         if (!info.due) return;
-        if (rule.last_run_period === info.periodKey) return;
+        const lastKey = normalizePeriodKey(rule.last_run_period, freq);
+        if (lastKey === info.periodKey) return;
         const nom = Number(rule.nominal) || 0;
         if (nom <= 0) return;
+        // Cegah duplikasi jika transaksi otomatis yang sama sudah ada di jurnal pada periode ini
+        const alreadyExists = (state.data.transaksi || []).some(t => {
+          if (t.sumber_input !== 'Otomatis') return false;
+          if (String(t.catatan || '').trim() !== String(rule.catatan || 'Transaksi Otomatis').trim()) return false;
+          if (Number(t.nominal) !== nom || t.tipe !== rule.tipe) return false;
+          if (freq === 'Bulanan') return String(t.tanggal || '').slice(0, 7) === info.periodKey;
+          if (freq === 'Harian') return String(t.tanggal || '').slice(0, 10) === info.periodKey;
+          return String(t.tanggal || '') === todayIso;
+        });
+        if (alreadyExists) {
+          rule.last_run_period = info.periodKey;
+          changedRules.push(rule);
+          return;
+        }
         const txRule = TX_RULES[rule.tipe] || { asal: true, tujuan: false, kat: true };
         const rec = {
           id: generateTxId(),
@@ -3760,22 +3814,23 @@
         state.data.transaksi.unshift(rec);
         createdRecords.push(rec);
         rule.last_run_period = info.periodKey;
+        changedRules.push(rule);
         added++;
       });
 
-      if (added > 0) {
+      if (added > 0 || changedRules.length > 0) {
         saveAutoTxList(list);
-        saveState();
+        if (added > 0) saveState();
         renderAll();
         createdRecords.forEach(rec => {
           if (typeof pushTxRemote === 'function') pushTxRemote('add', rec);
         });
-        list.forEach(rule => {
-          if (rule.aktif !== false && typeof pushSheetRemote === 'function') {
+        changedRules.forEach(rule => {
+          if (typeof pushSheetRemote === 'function') {
             pushSheetRemote('Transaksi_Otomatis', 'update', rule);
           }
         });
-        showToast(`${added} transaksi otomatis berhasil dicatat ke jurnal.`);
+        if (added > 0) showToast(`${added} transaksi otomatis berhasil dicatat ke jurnal.`);
       } else if (manual) {
         showToast('Tidak ada transaksi otomatis yang jatuh tempo saat ini.');
       }
@@ -3826,10 +3881,16 @@
             last_run_period: ''
           };
           const idx = list.findIndex(r => r.id === payload.id);
+          const schedInfo = getSchedulePeriodInfo(payload, new Date());
           if (idx >= 0) {
-            payload.last_run_period = list[idx].last_run_period || '';
+            payload.last_run_period = normalizePeriodKey(list[idx].last_run_period, payload.frekuensi);
+            if (!payload.last_run_period && schedInfo.isPastToday) {
+              payload.last_run_period = schedInfo.periodKey;
+            }
             list[idx] = payload;
           } else {
+            // Jika jadwal bulan/minggu ini sudah lewat dari hari ini, jangan langsung dieksekusi — tunggu periode berikutnya
+            payload.last_run_period = schedInfo.isPastToday ? schedInfo.periodKey : '';
             list.unshift(payload);
           }
           saveAutoTxList(list);
@@ -4162,8 +4223,15 @@
       } catch (e) {
         applyColorTheme('teal');
       }
-      populateYearFilter();
+      syncPeriodFiltersToToday();
       bindEvents();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && _lastPeriodAutoDate !== getTodayIso()) {
+          syncPeriodFiltersToToday();
+          renderDashboard();
+          if (window.lucide) lucide.createIcons();
+        }
+      });
       bindAutoTxEvents();
       bindWidgetEvents();
       try {
@@ -4176,7 +4244,12 @@
         if (sp.get('action') === 'add') setTimeout(() => openTxModal(), 250);
       } catch (e) {}
       renderAll();
-      setTimeout(() => runDueAutoTransactions(false), 700);
+      if (typeof getSettings === 'function') {
+        const _sInit = getSettings();
+        if (!_sInit.url || !navigator.onLine) {
+          setTimeout(() => runDueAutoTransactions(false), 500);
+        }
+      }
     });
   </script>
 
@@ -4531,11 +4604,14 @@
                 katIn.push(String(m.nama_item));
               }
             });
-            if (katOut.length > 0) {
+            const pendingMaster = getOfflineQueue().filter(item => item.action === 'replaceMasterCategories');
+            const hasPendingOut = pendingMaster.some(item => item.jenis_master === 'Kategori Pengeluaran');
+            const hasPendingIn = pendingMaster.some(item => item.jenis_master === 'Kategori Pemasukan');
+            if (!hasPendingOut && katOut.length > 0) {
               katOut.sort((a, b) => String(a.nama).localeCompare(String(b.nama), 'id', { sensitivity: 'base' }));
               state.data.master.kategoriKeluar = katOut;
             }
-            if (katIn.length > 0) {
+            if (!hasPendingIn && katIn.length > 0) {
               katIn.sort((a, b) => String(a).localeCompare(String(b), 'id', { sensitivity: 'base' }));
               state.data.master.kategoriMasuk = katIn;
             }
@@ -4555,7 +4631,7 @@
               rekening_asal: String(r.rekening_asal || ''),
               rekening_tujuan: String(r.rekening_tujuan || ''),
               aktif: r.aktif !== false && String(r.aktif).toUpperCase() !== 'FALSE',
-              last_run_period: String(r.last_run_period || '')
+              last_run_period: normalizePeriodKey(r.last_run_period, String(r.frekuensi || 'Bulanan'))
             })), 'Transaksi_Otomatis');
             saveAutoTxList(mergedAuto);
           }
@@ -4564,6 +4640,7 @@
           updateSyncBadge('Tersambung • Cloud', 'bg-emerald-500');
           showMsg(`Sinkronisasi 2 arah berhasil! ${countTx} transaksi ditarik dari Google Sheet.`, false);
           if (typeof showToast === 'function') showToast(`Sinkronisasi berhasil (${countTx} transaksi)!`);
+          if (typeof runDueAutoTransactions === 'function') runDueAutoTransactions(false);
         } else {
           updateSyncBadge('Perlu Cek Token', 'bg-amber-500');
           showMsg(data?.message || 'Respon server tidak sesuai. Pastikan API Token sama dengan Script Properties.', true);
